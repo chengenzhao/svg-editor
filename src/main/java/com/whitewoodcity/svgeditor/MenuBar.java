@@ -100,7 +100,7 @@ public class MenuBar extends javafx.scene.control.MenuBar {
 
       var fileChooser = new FileChooser();
       fileChooser.setTitle("What file would you like to load?");
-      fileChooser.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("jvg files", "*.jvgl", "*.jvg"));
+      fileChooser.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("jvg & jvg layer files", "*.jvgl","*.jvglayer", "*.jvg"));
       var file = fileChooser.showOpenDialog(window);
       if (file != null) {
         try {
@@ -122,8 +122,8 @@ public class MenuBar extends javafx.scene.control.MenuBar {
             }, arrayNode);
             case ObjectNode objectNode -> {
               var item = app.rightTree.createSVGPath();
-              var svgl = (JVGPath) app.rightTree.getNodeByItem(item);
-              svgl.fromJson(objectNode);
+              var jvgLayer = (JVGLayer) app.rightTree.getNodeByItem(item);
+              jvgLayer.fromJson(objectNode);
               app.rightTree.treeView.getSelectionModel().select(item);
             }
             default -> {
