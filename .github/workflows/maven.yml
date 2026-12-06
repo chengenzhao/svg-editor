@@ -41,7 +41,7 @@ jobs:
         jpackage `
           --type exe `
           --name "SVGEditor" `
-          --app-version "2.1.0" `
+          --app-version "2.1.1" `
           --module com.whitewoodcity.svgeditor/com.whitewoodcity.svgeditor.SVGEditor `
           --module-path “target/classes” `
           --runtime-image target/app `
