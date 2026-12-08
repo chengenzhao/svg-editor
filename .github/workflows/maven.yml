@@ -20,9 +20,9 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v7
     - name: Set up JDK 27
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@v6
       with:
         java-version: '27'
         distribution: 'liberica'
