@@ -25,7 +25,7 @@ jobs:
       uses: actions/setup-java@v6
       with:
         java-version: '27'
-        distribution: 'liberica'
+        distribution: 'temurin'
         java-package: jdk
         cache: maven
 
