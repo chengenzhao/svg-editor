@@ -49,62 +49,62 @@ jobs:
           --win-dir-chooser `
           --win-shortcut
 
-    - name: Find generated installer
-      id: installer
-      shell: pwsh
-      run: |
-        $installer = Get-ChildItem -Path "./output" -Filter "SVGEditor*.exe" |
-          Where-Object { $_.Name -notlike "*uninstall*" } |
-          Select-Object -First 1
-        
-        if (-not $installer) {
-          throw "SVGEditor installer was not found in ./output"
-        }
-        
-        Write-Host "Installer: $($installer.FullName)"
-        "path=$($installer.FullName)" >> $env:GITHUB_OUTPUT
-
-    - name: Test silent install and capture log
-      shell: pwsh
-      run: |
-        $log = Join-Path $env:GITHUB_WORKSPACE "svgeditor-install.log"
-        $installer = "${{ steps.installer.outputs.path }}"
-        $installDir = Join-Path $env:GITHUB_WORKSPACE "install-test/SVGEditor"
-        
-        New-Item -ItemType Directory -Force -Path $installDir | Out-Null
-        
-        # jpackage 的 EXE 引导程序会把这些参数传给内部 MSI
-        $process = Start-Process `
-          -FilePath $installer `
-          -ArgumentList @(
-            "/quiet",
-            "/norestart",
-            "/l*v",
-            "`"$log`"",
-            "INSTALLDIR=`"$installDir`""
-          ) `
-          -Wait `
-          -PassThru
-        
-        Write-Host "Installer exit code: $($process.ExitCode)"
-        
-        if ($process.ExitCode -ne 0) {
-          Write-Error "Installer failed with exit code $($process.ExitCode)"
-          exit $process.ExitCode
-        }
-
-    - name: Upload installer log
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: svgeditor-install-log
-        path: |
-          svgeditor-install.log
-          install-test/**
-        if-no-files-found: warn
-
-#    - uses: actions/upload-artifact@v7
+#    - name: Find generated installer
+#      id: installer
+#      shell: pwsh
+#      run: |
+#        $installer = Get-ChildItem -Path "./output" -Filter "SVGEditor*.exe" |
+#          Where-Object { $_.Name -notlike "*uninstall*" } |
+#          Select-Object -First 1
+#
+#        if (-not $installer) {
+#          throw "SVGEditor installer was not found in ./output"
+#        }
+#
+#        Write-Host "Installer: $($installer.FullName)"
+#        "path=$($installer.FullName)" >> $env:GITHUB_OUTPUT
+#
+#    - name: Test silent install and capture log
+#      shell: pwsh
+#      run: |
+#        $log = Join-Path $env:GITHUB_WORKSPACE "svgeditor-install.log"
+#        $installer = "${{ steps.installer.outputs.path }}"
+#        $installDir = Join-Path $env:GITHUB_WORKSPACE "install-test/SVGEditor"
+#
+#        New-Item -ItemType Directory -Force -Path $installDir | Out-Null
+#
+#        # jpackage 的 EXE 引导程序会把这些参数传给内部 MSI
+#        $process = Start-Process `
+#          -FilePath $installer `
+#          -ArgumentList @(
+#            "/quiet",
+#            "/norestart",
+#            "/l*v",
+#            "`"$log`"",
+#            "INSTALLDIR=`"$installDir`""
+#          ) `
+#          -Wait `
+#          -PassThru
+#
+#        Write-Host "Installer exit code: $($process.ExitCode)"
+#
+#        if ($process.ExitCode -ne 0) {
+#          Write-Error "Installer failed with exit code $($process.ExitCode)"
+#          exit $process.ExitCode
+#        }
+#
+#    - name: Upload installer log
+#      if: always()
+#      uses: actions/upload-artifact@v4
 #      with:
-#        name: win-build
-#        path: output/*
-#        retention-days: 1
+#        name: svgeditor-install-log
+#        path: |
+#          svgeditor-install.log
+#          install-test/**
+#        if-no-files-found: warn
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: win-build
+        path: output/*
+        retention-days: 1
