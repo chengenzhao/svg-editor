@@ -11,6 +11,6 @@ public class BottomPane extends FlowPane {
 
   public BottomPane() {
     this.getChildren().addAll(new VBox(strokeParameters, fillParameters));
-    fillParameters.prefWidthProperty().bind(this.widthProperty());
+    fillParameters.prefWidthProperty().bind(this.widthProperty().subtract(10));
   }
 }

@@ -55,7 +55,8 @@ public class SVGEditor extends Application {
 
     menuBar.setViewOrder(-1);
 
-    Scene scene = new Scene(new VBox(menuBar,borderPane));
+    var vbox = new VBox(menuBar,borderPane);
+    Scene scene = new Scene(vbox);
     stage.setTitle("SVG Path Editor~!");
     stage.setScene(scene);
     stage.show();
